@@ -17,7 +17,7 @@ async function main(): Promise<any>  {
 
   console.log('tab') */
 
-  const task: any = await input({message: `Add task: `});
+  const task: string = await input({message: `Add task: `});
 
     const table: any = new Table({
       head: ['Task', 'Completed', 'Removed'],
@@ -30,7 +30,7 @@ async function main(): Promise<any>  {
 
     table.push(
       // ['Code', 'Some', 'Active', 'None']
-      task    
+      [task]    
     )
 
     console.log(table.toString());
