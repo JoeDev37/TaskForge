@@ -9,31 +9,32 @@ import { input } from '@inquirer/prompts';
 
 async function main(): Promise<any>  {
 
-  /* readline.emitKeypressEvents(process.stdin);
-
-  if (process.stdin.isTTY) {
-    process.stdin.setRawMode(true);
-  }
-
-  console.log('tab') */
-
-  const task: string = await input({message: `Add task: `});
+  const task: any = await input({message:`Add task: `});
 
     const table: any = new Table({
       head: ['Task', 'Completed', 'Removed'],
-      colWidths: [20, 20, 20],
+      colWidths: [15, 15, 15],
       style:{
         head: ['cyan'],
         border: ['grey']
       }
     });
+    
+///////////////// task == string, column == ok between 'completed' and 'removed';
+///////////////// task == array, column == !ok between 'completed' and 'removed';
+///////////////// why? -i have no idea.
+//////////////// YES! fixed it because the array contains 3 elements(task, completed, removed) i should've at least add empty elements 
 
+  if (!task.trim()) {
+    console.log('Add tasks stupid!!');
+  } else {
     table.push(
-      // ['Code', 'Some', 'Active', 'None']
-      [task]    
+      [task, '  ', '  ']
     )
 
-    console.log(table.toString());
+     console.log(table.toString());
+  }
+
   
 }
 
