@@ -7,10 +7,15 @@ import Table from "cli-table3";
 import { input } from "@inquirer/prompts";
 // import { confirm } from '@inquirer/prompts'
 
+interface Task {
+    id: number;
+    name: string;
+    completed: boolean | string;
+}
 async function main(): Promise<any> {
   const table: any = new Table({
-    head: ["Task", "Completed", "Removed"],
-    colWidths: [15, 15, 15],
+    head: ["ID", "Task", "Completed", "Removed"],
+    colWidths: [5, 15, 15, 15],
     style: {
       head: ["cyan"],
       border: ["grey"],
@@ -19,15 +24,18 @@ async function main(): Promise<any> {
 
   let task: any;
   let userResponse: string;
+  let tskNum: number = 0;
+        
   do {
     task = await input({ message: `Add task: ` });
     userResponse = await input({ message: `Done? Y/N: ` });
 
     if (task.trim()) {
-      table.push([task, "  ", "  "]);
+      tskNum++;
+      table.push([tskNum, task, "  ", "  "]);
     }
   } while (userResponse.toLowerCase() == "n");
-
+  
   if (!task.trim()) {
     console.log("Add taks stupid!!");
   }
